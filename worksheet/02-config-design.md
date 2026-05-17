@@ -25,7 +25,7 @@ Tham khảo bảng pricing chi tiết tại `cost-reference-card.md` mục **3. 
 **Tên config** (gợi mở: "Budget Bot", "Bare Minimum", "Lean Mode", "Night Mode" — đặt tên có cá tính):
 
 ```text
-(điền tên vào đây)
+Budget Bot
 ```
 
 ### 3 Knobs
@@ -33,14 +33,14 @@ Tham khảo bảng pricing chi tiết tại `cost-reference-card.md` mục **3. 
 **① Model tier**:
 
 ```text
-Response model: __________________ → giá $_____ / $_____  per 1M tokens (input/output)
-Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (hoặc keyword = $0)
+Response model: DeepSeek V4 Flash → giá $0.14 / $0.28 per 1M tokens (input/output)
+Classifier model: Keyword → giá $0 / $0 per 1M tokens (hoặc keyword = $0)
 ```
 
 **② Web search**:
 
 ```text
-□ OFF
+☑ OFF
 □ ON selective — bật cho intent: __________________
 □ ON broad
 ```
@@ -48,7 +48,7 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 **③ History management**:
 
 ```text
-□ Last 3
+☑ Last 3
 □ Last 5
 □ Full
 □ Summarize every ___ turns
@@ -63,14 +63,14 @@ Trước khi viết, tự hỏi:
 - Khách hàng nào sẽ hài lòng nhất với config này? Khách nào sẽ thất vọng?
 
 ```text
-(điền 2–3 câu lý do vào đây)
+Config này phục vụ mùa thấp điểm khi volume khách hàng thấp và ngân sách bị siết chặt. 
+Trade-off chính là cắt giảm mọi API phụ (web search) và hạn chế bộ nhớ (Last 3) để có chi phí rẻ nhất có thể. Khách hàng hỏi thông tin cơ bản sẽ hài lòng, nhưng khách cần tư vấn sâu sẽ thấy phiền vì chatbot mau quên.
 ```
 
 ### Rủi ro lớn nhất của config này
 
 ```text
-(điền 1 câu rủi ro — ví dụ: "Visa info có thể outdated nếu web OFF",
- "Khách quên context khi history Last 3", "Cost spike nếu volume tăng đột biến")
+Visa info có thể outdated dẫn đến tư vấn sai luật nhập cảnh do Web Search bị tắt, và khách sẽ phải lặp lại thông tin nếu hội thoại dài hơn 3 lượt.
 ```
 
 ---
@@ -80,7 +80,7 @@ Trước khi viết, tự hỏi:
 **Tên config**:
 
 ```text
-(điền tên vào đây)
+Smart Mix
 ```
 
 ### 3 Knobs
@@ -88,15 +88,15 @@ Trước khi viết, tự hỏi:
 **① Model tier**:
 
 ```text
-Response model: __________________ → giá $_____ / $_____  per 1M tokens
-Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (hoặc keyword)
+Response model: GPT-4o-mini → giá $0.15 / $0.60 per 1M tokens
+Classifier model: GPT-4o-mini → giá $0.15 / $0.60 per 1M tokens
 ```
 
 **② Web search**:
 
 ```text
 □ OFF
-□ ON selective — bật cho intent: __________________
+☑ ON selective — bật cho intent: Visa, Weather
 □ ON broad
 ```
 
@@ -104,7 +104,7 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 
 ```text
 □ Last 3
-□ Last 5
+☑ Last 5
 □ Full
 □ Summarize every ___ turns
 ```
@@ -112,13 +112,13 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 ### Lý do nhóm chọn config này
 
 ```text
-(điền 2–3 câu lý do vào đây)
+Đây là cấu hình cân bằng nhất, phù hợp làm mức cơ sở cho hầu hết mọi thời điểm. Bằng cách dùng GPT-4o-mini (giá rẻ) nhưng kết hợp bật Web Search có chọn lọc cho các lĩnh vực hay biến động (Visa, Thời tiết), chatbot vẫn đảm bảo tính chính xác cao mà không làm đội chi phí.
 ```
 
 ### Rủi ro lớn nhất của config này
 
 ```text
-(điền 1 câu rủi ro)
+Vẫn có khả năng tràn bộ nhớ ngữ cảnh nếu một số phiên chat phức tạp kéo dài hơn 5 lượt, khiến bot quên các chi tiết ở những câu hỏi đầu tiên.
 ```
 
 ---
@@ -128,7 +128,7 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 **Tên config**:
 
 ```text
-(điền tên vào đây)
+Premium Concierge
 ```
 
 ### 3 Knobs
@@ -136,8 +136,8 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 **① Model tier**:
 
 ```text
-Response model: __________________ → giá $_____ / $_____  per 1M tokens
-Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (hoặc keyword)
+Response model: Claude Sonnet 4.6 → giá $3.00 / $15.00 per 1M tokens
+Classifier model: GPT-4o-mini → giá $0.15 / $0.60 per 1M tokens
 ```
 
 **② Web search**:
@@ -145,7 +145,7 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 ```text
 □ OFF
 □ ON selective — bật cho intent: __________________
-□ ON broad
+☑ ON broad
 ```
 
 **③ History management**:
@@ -153,20 +153,20 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 ```text
 □ Last 3
 □ Last 5
-□ Full
+☑ Full
 □ Summarize every ___ turns
 ```
 
 ### Lý do nhóm chọn config này
 
 ```text
-(điền 2–3 câu lý do vào đây)
+Được thiết kế cho phân khúc khách hàng cao cấp hoặc khách hàng có nhu cầu cá nhân hóa cao. Model Sonnet 4.6 kết hợp cùng Full History và Web Broad đảm bảo hiểu được các nhu cầu cực kỳ phức tạp và luôn cung cấp thông tin mới nhất như một trợ lý thật sự.
 ```
 
 ### Rủi ro lớn nhất của config này
 
 ```text
-(điền 1 câu rủi ro)
+Chi phí đội lên vô cùng lớn khi volume chat tăng cao, đặc biệt do Sonnet đắt gấp nhiều lần và tính năng Full History làm lạm phát số lượng token đầu vào.
 ```
 
 ---
@@ -197,11 +197,11 @@ Model: ___    Web: ___    History: ___
 
 ## Bảng kiểm trước khi tính cost
 
-- [ ] ≥3 configs đã đặt tên (không chỉ "Config 1/2/3")
-- [ ] Mỗi config đã chốt rõ 3 knobs (không còn ô trống)
-- [ ] Mỗi config có ≥2 câu lý do
-- [ ] 3 configs đủ khác biệt — không phải chỉ đổi mỗi 1 knob nhỏ
-- [ ] Nhóm đồng thuận đây là 3 configs đáng so sánh
+- [x] ≥3 configs đã đặt tên (không chỉ "Config 1/2/3")
+- [x] Mỗi config đã chốt rõ 3 knobs (không còn ô trống)
+- [x] Mỗi config có ≥2 câu lý do
+- [x] 3 configs đủ khác biệt — không phải chỉ đổi mỗi 1 knob nhỏ
+- [x] Nhóm đồng thuận đây là 3 configs đáng so sánh
 
 **Nếu 3 configs quá giống nhau** (chỉ đổi model, knobs khác giống hệt) → quay lại tweak. Mục đích là thấy tradeoff — configs giống nhau quá → không thấy tradeoff.
 

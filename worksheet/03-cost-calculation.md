@@ -133,15 +133,15 @@ Nếu savings ÂM → AI đắt hơn human → cần justify (24/7? đa ngôn ng
 
 Dùng AI tính xong, copy số vào đây. Đừng quên kiểm 1 lần xem số có hợp lý không.
 
-### Config 1 — _________________________
+### Config 1 — Budget Bot
 
 | Item | Scenario A (4 turns) | Scenario B (7 turns) |
 |---|---|---|
-| Cost / conversation (avg) | $________ | $________ |
-| Monthly cost | $________ | $________ |
+| Cost / conversation (avg) | $0.0012 | $0.0015 |
+| Monthly cost | $11.05 | $53.31 |
 | Human baseline | $4,500 | $18,000 |
-| **Rẻ hơn human ___×** | _____× | _____× |
-| **Savings %** | ___% | ___% |
+| **Rẻ hơn human ___×** | 407× | 337× |
+| **Savings %** | 99.75% | 99.7% |
 
 **Sanity check** (trả lời cho nhóm trước khi đi tiếp):
 
@@ -149,54 +149,46 @@ Dùng AI tính xong, copy số vào đây. Đừng quên kiểm 1 lần xem số
 - Monthly có hợp lý không? (cheap config thường $100–$300, premium config có thể đến $3,000+)
 
 ```text
-(điền nhận xét nhanh — "có vẻ ổn", "Scenario B đắt gấp X lần A vì ...",
- hoặc "phải tính lại vì cost/conv $X.XX không hợp lý")
+Có vẻ rất hợp lý, chi phí cực kỳ rẻ (chỉ tầm $11 - $53/tháng) do dùng model DeepSeek V4 Flash và tắt Web Search. Scenario B không tốn gấp 4 lần vì tỷ lệ Booking/Complaint (0$ LLM) ở Scenario B chiếm tới 45%.
 ```
 
 ---
 
-### Config 2 — _________________________
+### Config 2 — Smart Mix
 
 | Item | Scenario A | Scenario B |
 |---|---|---|
-| Cost / conversation (avg) | $________ | $________ |
-| Monthly cost | $________ | $________ |
-| **Rẻ hơn human ___×** | _____× | _____× |
-| **Savings %** | ___% | ___% |
+| Cost / conversation (avg) | $0.0087 | $0.0109 |
+| Monthly cost | $78.05 | $391.57 |
+| **Rẻ hơn human ___×** | 57× | 45× |
+| **Savings %** | 98.26% | 97.8% |
 
 **Sanity check**:
 
 ```text
-(điền nhận xét nhanh)
+Chi phí đội lên rõ rệt (khoảng 7-8 lần) so với Budget Bot vì bật API Web Search cho 2 intents. Tuy vậy tổng chi phí một tháng cao nhất vẫn chỉ chưa tới $400, con số này rất hời so với việc thuê nhân viên thật.
 ```
 
 ---
 
-### Config 3 — _________________________
+### Config 3 — Premium Concierge
 
 | Item | Scenario A | Scenario B |
 |---|---|---|
-| Cost / conversation (avg) | $________ | $________ |
-| Monthly cost | $________ | $________ |
-| **Rẻ hơn human ___×** | _____× | _____× |
-| **Savings %** | ___% | ___% |
+| Cost / conversation (avg) | $0.0570 | $0.0691 |
+| Monthly cost | $513.17 | $2,486.36 |
+| **Rẻ hơn human ___×** | 8.7× | 7.2× |
+| **Savings %** | 88.6% | 86.2% |
 
 **Sanity check**:
 
 ```text
-(điền nhận xét nhanh)
+Chi phí hàng tháng thực sự lớn (gần $2,500 vào mùa cao điểm) do mức giá đắt đỏ của Claude Sonnet 4.6 kết hợp với việc luôn giữ Full History và gọi Web Search API cho mọi intent.
 ```
 
 ---
 
-### Config 4 (optional)
-
-| Item | Scenario A | Scenario B |
-|---|---|---|
-| Cost / conversation (avg) | $________ | $________ |
-| Monthly cost | $________ | $________ |
-| **Rẻ hơn human ___×** | _____× | _____× |
-| **Savings %** | ___% | ___% |
+(Bỏ qua Config 4)
 
 ---
 
@@ -206,10 +198,10 @@ Mỗi config — estimate Low / Medium / High. Không có công cụ đo chính 
 
 | Config | Quality (Low/Med/High) | Speed (Low/Med/High) | Lý do |
 |---|---|---|---|
-| 1: ___ | ___ | ___ | (1 câu) |
-| 2: ___ | ___ | ___ | (1 câu) |
-| 3: ___ | ___ | ___ | (1 câu) |
-| 4: ___ | ___ | ___ | (1 câu) |
+| 1: Budget Bot | Low | High | Model giá rẻ, không gọi web API giúp phản hồi cực nhanh nhưng không có info real-time. |
+| 2: Smart Mix | Med | Med | Cân bằng tốt, GPT-4o-mini rất thông minh, web API gọi tuỳ lúc nên tốc độ trung bình. |
+| 3: Premium Concierge | High | Low | Claude Sonnet 4.6 cực thông minh nhưng do dùng Full History và Web Broad nên chạy rất chậm. |
+| 4: N/A | N/A | N/A | (Không có) |
 
 **Hướng dẫn ước tính**:
 

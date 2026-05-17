@@ -25,7 +25,22 @@ Nếu chưa hiểu → quay lại đọc lại 1 lần nữa. Đừng đi tiếp
 Vẽ flow ra giấy hoặc trên bảng (1 thành viên vẽ, cả nhóm góp ý). Có thể dùng ASCII đơn giản:
 
 ```text
-(vẽ flow của nhóm vào đây — hoặc dán link ảnh chụp bảng)
+Tourist Message 
+      │
+      ▼
+[Intent Classification] (LLM or Keyword)
+      │
+      ├─► Visa / Policy ──────► RAG + (Web Search nếu bật)
+      ├─► Guide / Destination ─► RAG only
+      ├─► Weather / Event ────► (Web Search nếu bật)
+      ├─► Tour / Booking ─────► Handoff to Sales ($0 LLM)
+      └─► Complaint ──────────► Escalate to Manager ($0 LLM)
+      │
+      ▼
+[Context Assembly] (System Prompt + History + RAG + Web + User Msg)
+      │
+      ▼
+[Response Generation] (LLM Model) ────► Send to Tourist
 ```
 
 Khi vẽ, đảm bảo flow có 4 điểm:
@@ -60,7 +75,7 @@ Options:
 □ Mid          (Gemini Flash / Claude Haiku 4.5)
 □ Strong       (DeepSeek V4 Pro / Claude Sonnet 4.6)
 □ Premium      (Claude Opus 4.7 / GPT-5.5)
-□ Mix          (model khác nhau cho intent khác nhau — viết rõ)
+☑ Mix          (Tùy thuộc vào chiến lược định giá, nhóm sẽ có nhiều phương án)
 ```
 
 **Câu hỏi gợi mở cho nhóm** (trả lời trước khi chọn):
@@ -70,7 +85,7 @@ Options:
 - Có nên dùng cheap cho phân loại + strong cho trả lời không?
 
 ```text
-(viết suy nghĩ của nhóm vào đây — chưa cần chốt option, chỉ cần thấy hướng)
+Mục tiêu là tìm ra điểm cân bằng. Nếu dùng Cheap model, chi phí sẽ rất thấp nhưng có thể không hiểu hết những yêu cầu phức tạp (như visa). Dùng Strong cho mọi thứ lại lãng phí ngân sách vì những câu hỏi FAQ cơ bản (như Guide) không cần trí thông minh mức đó.
 ```
 
 ### Knob 2 — Web search
@@ -81,7 +96,7 @@ Options:
 
 ```text
 □ OFF              (chỉ dùng RAG — knowledge base có sẵn)
-□ ON selective    (bật cho 1–2 intent cần real-time: visa, weather)
+☑ ON selective    (bật cho 1–2 intent cần real-time: visa, weather)
 □ ON broad         (bật cho hầu hết intent)
 ```
 
@@ -92,7 +107,7 @@ Options:
 - Web search tốn $0.005/call + 800 tokens — bật bừa có lợi không?
 
 ```text
-(viết suy nghĩ của nhóm vào đây)
+Chỉ nên bật cho các intent thực sự cần dữ liệu real-time. Thời tiết bắt buộc phải có, chính sách visa thì thường xuyên thay đổi (nhất là quy định miễn thị thực). Việc bật web search bừa bãi không chỉ tốn $0.005/call mà còn nhét thêm 800 tokens vào context, làm tăng cả cost model lẫn latency.
 ```
 
 ### Knob 3 — History management
@@ -103,7 +118,7 @@ Options:
 
 ```text
 □ Last 3 turns        (nhẹ nhất, dễ quên)
-□ Last 5 turns        (cân bằng)
+☑ Last 5 turns        (cân bằng)
 □ Full history        (nhớ tất cả, đắt nhất ở conv dài)
 □ Summarize every 5   (nâng cao — cần 1 LLM call phụ để tóm tắt)
 ```
@@ -115,7 +130,7 @@ Options:
 - Scenario B trung bình 7 lượt → mỗi turn thêm 260 tokens — tổng thêm bao nhiêu?
 
 ```text
-(viết suy nghĩ của nhóm vào đây)
+Với số lượt chat trung bình ở Scenario A (4 lượt), việc giữ Full hay Last 5 không khác nhau nhiều. Tuy nhiên với Scenario B (7 lượt), Full history sẽ dồn thêm 260 tokens mỗi lượt chat, làm chi phí tăng lên đáng kể về cuối hội thoại. Last 3 thì rủi ro quên context (ví dụ quên ngân sách khách đã báo).
 ```
 
 ---
@@ -127,34 +142,34 @@ Chưa cần quyết định cuối cùng. Chỉ cần phác thảo: nhóm dự �
 **Combo 1 (định hướng cheap)**:
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+Model: DeepSeek V4 Flash    Web: OFF    History: Last 3    (đặt tên dự kiến: Budget Bot)
 ```
 
 **Combo 2 (định hướng premium)**:
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+Model: Claude Sonnet 4.6    Web: ON broad    History: Full    (đặt tên dự kiến: Premium Concierge)
 ```
 
 **Combo 3 (định hướng balanced / smart mix)**:
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+Model: GPT-4o-mini    Web: ON selective (Visa/Weather)    History: Last 5    (đặt tên dự kiến: Smart Mix)
 ```
 
 **Combo 4** (optional — nếu nhóm có ý tưởng khác):
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+(Bỏ qua Config 4)
 ```
 
 ---
 
 ## Bảng kiểm trước khi sang file tiếp theo
 
-- [ ] Đã vẽ flow base có đủ 4 bước (Intent → Route → Context → Response)
-- [ ] Hiểu Booking + Khiếu nại = $0 LLM cost (chuyển con người)
-- [ ] Đã phác thảo ≥3 combo khác nhau (chưa cần chi tiết)
-- [ ] Nhóm đồng thuận về hướng đi mỗi combo
+- [x] Đã vẽ flow base có đủ 4 bước (Intent → Route → Context → Response)
+- [x] Hiểu Booking + Khiếu nại = $0 LLM cost (chuyển con người)
+- [x] Đã phác thảo ≥3 combo khác nhau (chưa cần chi tiết)
+- [x] Nhóm đồng thuận về hướng đi mỗi combo
 
 Xong → 10:25 chuyển sang **Main phase**. Mở `02-config-design.md`.
